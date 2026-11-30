@@ -1,0 +1,27 @@
+program streak_commit
+dictionary
+    n, i, commit : integer
+    total_commit, streak_sekarang, streak_terpanjang : integer
+algorithm
+    input(n)
+    
+    total_commit <- 0
+    streak_sekarang <- 0
+    streak_terpanjang <- 0
+    
+    for i <- 1 to n do
+        input(commit)
+        total_commit <- total_commit + commit
+        
+        if commit >= 1 then
+            streak_sekarang <- streak_sekarang + 1
+            if streak_sekarang > streak_terpanjang then
+                streak_terpanjang <- streak_sekarang
+            endif
+        else
+            streak_sekarang <- 0
+        endif
+    endfor
+    
+    output(total_commit, " ", streak_terpanjang)
+endprogram
